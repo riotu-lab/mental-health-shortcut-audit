@@ -1,0 +1,4 @@
+Source,Posts with a line break (%),Posts with a blank line (%),Line breaks per post (mean),Test posts
+control_real,68.8,65.3,5.81,2000
+control_synthetic,0.0,0.0,0.00,2000
+mh,99.8,99.8,6.26,7685

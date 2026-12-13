@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering
+\caption{Normal class: in-distribution F1, recall on the OTHER control type, and control-vs-MH AUC (length-only baseline exposes length shortcuts)}
+\label{tab:control_shortcut}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Trained with & Model & Normal F1 & Avg F1, 5 MH classes & Macro-F1 (6) & Normal recall, other control type & Macro-F1, other control type & Control-vs-MH AUC & Control-vs-MH AUC, other type \\
+\midrule
+mh6-real & ALBERT & 96.76 & 87.72 & 89.23 & 16.70 & 70.58 &  &  \\
+mh6-real & BERT & 96.81 & 88.37 & 89.77 & 18.08 & 70.87 &  &  \\
+mh6-real & DistilBERT & 96.49 & 87.81 & 89.26 & 14.92 & 69.95 &  &  \\
+mh6-real & BioBERT & 96.30 & 87.39 & 88.88 & 26.97 & 73.25 &  &  \\
+mh6-real & Bio\_ClinicalBERT & 96.09 & 87.11 & 88.61 & 11.30 & 68.16 &  &  \\
+mh6-real & Length-only LR & 3.42 & 21.96 & 18.87 & 0.15 & 18.92 & 0.505 & 0.151 \\
+mh6-real & ClinicalBERT (medicalai) & 95.67 & 86.74 & 88.23 & 19.58 & 70.79 &  &  \\
+mh6-real & MentalBERT & 97.45 & 88.65 & 90.11 & 19.37 & 72.06 &  &  \\
+mh6-real & MentalRoBERTa & 99.07 & 89.06 & 90.73 & 94.38 & 89.89 &  &  \\
+mh6-real & PubMedBERT & 96.38 & 87.59 & 89.06 & 16.47 & 70.06 &  &  \\
+mh6-real & DeBERTa-v3 & 97.46 & 89.44 & 90.78 & 36.85 & 77.46 &  &  \\
+mh6-real & PsychBERT & 97.01 & 87.92 & 89.43 & 13.63 & 69.48 &  &  \\
+mh6-real & RoBERTa & 99.11 & 89.28 & 90.92 & 97.27 & 90.62 &  &  \\
+mh6-real & TF-IDF + LR & 95.00 & 85.39 & 86.99 & 53.70 & 78.46 & 0.996 & 0.966 \\
+mh6-synthetic & DistilBERT & 98.22 & 87.94 & 89.65 & 16.50 & 70.55 &  &  \\
+mh6-synthetic & Length-only LR & 88.19 & 23.39 & 34.19 & 3.80 & 18.37 & 0.974 & 0.492 \\
+mh6-synthetic & MentalRoBERTa & 99.97 & 89.36 & 91.13 & 6.62 & 68.04 &  &  \\
+mh6-synthetic & RoBERTa & 99.97 & 89.10 & 90.91 & 8.08 & 68.33 &  &  \\
+mh6-synthetic & TF-IDF + LR & 96.99 & 85.41 & 87.34 & 21.95 & 70.57 & 0.998 & 0.948 \\
+\bottomrule
+\end{tabular}
+\end{table}

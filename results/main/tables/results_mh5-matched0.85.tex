@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Test results, condition mh5-matched0.85 (mean $\pm$ SD over seeds; 95\% bootstrap CI; n = 7,685 test posts)}
+\label{tab:results_mh5-matched0.85}
+\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Seeds & Macro-F1 & 95\% CI & Macro-P & Macro-R & Accuracy & Weighted-F1 & MCC & ROC-AUC \\
+\midrule
+MentalRoBERTa & 3 & 89.65 $\pm$ 0.28 & [88.99, 90.32] & 89.70 & 89.62 & 90.79 & 90.79 & 0.882 & 0.986 \\
+RoBERTa & 3 & 89.50 $\pm$ 0.31 & [88.86, 90.16] & 89.49 & 89.54 & 90.62 & 90.62 & 0.880 & 0.986 \\
+DistilBERT & 3 & 88.32 $\pm$ 0.21 & [87.66, 89.00] & 88.50 & 88.18 & 89.54 & 89.52 & 0.866 & 0.986 \\
+BioBERT & 3 & 87.97 $\pm$ 0.23 & [87.25, 88.65] & 87.80 & 88.28 & 89.11 & 89.20 & 0.861 & 0.985 \\
+Bio\_ClinicalBERT & 3 & 87.27 $\pm$ 0.20 & [86.56, 87.96] & 87.28 & 87.35 & 88.58 & 88.59 & 0.854 & 0.984 \\
+TF-IDF + LR & 3 & 85.86 $\pm$ 0.09 & [85.05, 86.67] & 85.68 & 86.15 & 87.20 & 87.29 & 0.837 & 0.981 \\
+\bottomrule
+\end{tabular}
+\end{table}

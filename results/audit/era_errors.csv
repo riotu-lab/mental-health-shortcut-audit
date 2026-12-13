@@ -1,0 +1,13 @@
+Model,"MH → Normal, post has era term","MH → Normal, no era term","Normal → MH, post has era term","Normal → MH, no era term"
+ALBERT,0.70,0.51,1.33,2.32
+BERT,0.93,0.50,0.76,1.97
+DistilBERT,0.47,0.59,1.33,2.89
+BioBERT,0.62,0.63,1.52,2.52
+Bio_ClinicalBERT,1.09,0.59,1.33,3.11
+ClinicalBERT (medicalai),0.93,0.87,1.70,2.89
+MentalBERT,0.70,0.35,1.33,1.88
+MentalRoBERTa,0.39,0.28,0.57,1.66
+PubMedBERT,1.01,0.55,0.95,2.43
+DeBERTa-v3,0.62,0.39,0.95,1.21
+PsychBERT,0.85,0.59,1.14,2.07
+RoBERTa,0.39,0.32,0.76,1.64

@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Test results, condition mh6-real-flat-eramasked (mean $\pm$ SD over seeds; 95\% bootstrap CI; n = 9,685 test posts)}
+\label{tab:results_mh6-real-flat-eramasked}
+\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Seeds & Macro-F1 & 95\% CI & Macro-P & Macro-R & Accuracy & Weighted-F1 & MCC & ROC-AUC \\
+\midrule
+RoBERTa & 3 & 87.97 $\pm$ 0.45 & [87.30, 88.60] & 87.85 & 88.19 & 89.46 & 89.52 & 0.872 & 0.987 \\
+DistilBERT & 3 & 86.72 $\pm$ 0.10 & [86.02, 87.36] & 86.71 & 86.76 & 88.38 & 88.41 & 0.858 & 0.985 \\
+\bottomrule
+\end{tabular}
+\end{table}

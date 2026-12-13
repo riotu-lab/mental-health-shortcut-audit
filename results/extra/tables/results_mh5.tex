@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Test results, condition mh5 (mean $\pm$ SD over seeds; 95\% bootstrap CI; n = 7,685 test posts)}
+\label{tab:results_mh5}
+\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Seeds & Macro-F1 & 95\% CI & Macro-P & Macro-R & Accuracy & Weighted-F1 & MCC & ROC-AUC \\
+\midrule
+RoBERTa & 3 & 89.33 $\pm$ 0.24 & [88.66, 90.01] & 89.31 & 89.36 & 90.47 & 90.47 & 0.878 & 0.987 \\
+BERT & 3 & 88.56 $\pm$ 0.06 & [87.86, 89.27] & 88.75 & 88.46 & 89.80 & 89.80 & 0.869 & 0.986 \\
+\bottomrule
+\end{tabular}
+\end{table}

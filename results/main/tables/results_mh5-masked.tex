@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Test results, condition mh5-masked (mean $\pm$ SD over seeds; 95\% bootstrap CI; n = 7,685 test posts)}
+\label{tab:results_mh5-masked}
+\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Seeds & Macro-F1 & 95\% CI & Macro-P & Macro-R & Accuracy & Weighted-F1 & MCC & ROC-AUC \\
+\midrule
+MentalRoBERTa & 3 & 83.04 $\pm$ 0.50 & [82.25, 83.83] & 83.06 & 83.09 & 84.30 & 84.32 & 0.799 & 0.972 \\
+RoBERTa & 3 & 82.76 $\pm$ 0.24 & [81.96, 83.58] & 82.72 & 82.81 & 84.04 & 84.05 & 0.796 & 0.971 \\
+BERT & 3 & 81.93 $\pm$ 0.27 & [81.10, 82.74] & 81.85 & 82.09 & 83.26 & 83.30 & 0.786 & 0.969 \\
+TF-IDF + LR & 1 & 77.62 & [76.68, 78.57] & 77.53 & 77.74 & 79.09 & 79.14 & 0.732 & 0.952 \\
+\bottomrule
+\end{tabular}
+\end{table}

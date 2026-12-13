@@ -1,0 +1,10 @@
+{
+  "n": 7685,
+  "all_models_wrong": 0.03539362394274561,
+  "any_model_wrong": 0.18490566037735848,
+  "oracle_accuracy": 0.9646063760572544,
+  "best_accuracy": 0.9154196486662329,
+  "mean_pairwise_error_jaccard": 0.5511743684521944,
+  "best_general_errors_fixed_by_best_domain": 0.24307692307692308,
+  "best_domain_errors_fixed_by_best_general": 0.2634730538922156
+}

@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Test results, condition mh5-cuedrop0.50 (mean $\pm$ SD over seeds; 95\% bootstrap CI; n = 7,685 test posts)}
+\label{tab:results_mh5-cuedrop0.50}
+\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Seeds & Macro-F1 & 95\% CI & Macro-P & Macro-R & Accuracy & Weighted-F1 & MCC & ROC-AUC \\
+\midrule
+RoBERTa & 3 & 89.79 $\pm$ 0.20 & [89.15, 90.43] & 89.67 & 89.92 & 90.87 & 90.89 & 0.883 & 0.987 \\
+BERT & 3 & 88.82 $\pm$ 0.18 & [88.15, 89.50] & 88.99 & 88.71 & 89.99 & 89.99 & 0.872 & 0.987 \\
+\bottomrule
+\end{tabular}
+\end{table}

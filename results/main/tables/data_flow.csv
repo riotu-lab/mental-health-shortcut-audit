@@ -1,0 +1,31 @@
+source,step,n,n_ocd,n_adhd,n_depression,n_ptsd,n_aspergers,n_normal
+mh,loaded,151288,42826,37109,24031,24028,23294,0
+mh,"drop missing, empty, [removed] or [deleted] bodies",87010,25578,20398,13884,13697,13453,0
+mh,"drop bot accounts (AutoModerator, *bot)",86918,25572,20338,13878,13685,13445,0
+mh,drop posts shorter than 50 characters after cleaning,86589,25419,20338,13778,13654,13400,0
+mh,drop templated posts (same first 12 words in >= 20 posts),86545,25419,20338,13778,13654,13356,0
+mh,drop posts duplicated under different labels (cross-posts),86503,25404,20330,13772,13647,13350,0
+mh,drop remaining exact/normalised duplicates (keep earliest),86384,25332,20320,13753,13636,13343,0
+mh,drop near-duplicate clusters spanning labels (MinHash J>=0.9),86339,25319,20308,13745,13626,13341,0
+mh,drop remaining near-duplicates (MinHash J>=0.9),86210,25259,20294,13732,13621,13304,0
+mh,keep upvote_ratio >= 0.80 (base pool),76851,23558,18203,12220,11969,10901,0
+control_real,loaded,539984,0,0,0,0,0,539984
+control_real,"drop missing, empty, [removed] or [deleted] bodies",539984,0,0,0,0,0,539984
+control_real,"drop bot accounts (AutoModerator, *bot)",539658,0,0,0,0,0,539658
+control_real,drop posts shorter than 50 characters after cleaning,539216,0,0,0,0,0,539216
+control_real,drop templated posts (same first 12 words in >= 20 posts),539216,0,0,0,0,0,539216
+control_real,drop posts from mental-health subreddits,539216,0,0,0,0,0,539216
+control_real,drop control posts that mention a condition term,510427,0,0,0,0,0,510427
+control_real,drop posts duplicated under different labels (cross-posts),510427,0,0,0,0,0,510427
+control_real,drop remaining exact/normalised duplicates (keep earliest),473075,0,0,0,0,0,473075
+control_real,drop control posts identical to a mental-health post,473075,0,0,0,0,0,473075
+control_real,length-matched sample of 20000 control posts,20001,0,0,0,0,0,20001
+control_synthetic,loaded,151000,0,0,0,0,0,151000
+control_synthetic,"drop missing, empty, [removed] or [deleted] bodies",150903,0,0,0,0,0,150903
+control_synthetic,drop posts shorter than 50 characters after cleaning,143320,0,0,0,0,0,143320
+control_synthetic,drop templated posts (same first 12 words in >= 20 posts),120799,0,0,0,0,0,120799
+control_synthetic,drop control posts that mention a condition term,120629,0,0,0,0,0,120629
+control_synthetic,drop posts duplicated under different labels (cross-posts),120629,0,0,0,0,0,120629
+control_synthetic,drop remaining exact/normalised duplicates (keep earliest),109579,0,0,0,0,0,109579
+control_synthetic,drop control posts identical to a mental-health post,109578,0,0,0,0,0,109578
+control_synthetic,length-matched sample of 20000 control posts,20000,0,0,0,0,0,20000

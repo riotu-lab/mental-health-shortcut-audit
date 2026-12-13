@@ -1,0 +1,37 @@
+\begin{table}[t]
+\centering
+\caption{Normal class: in-distribution F1, recall on the OTHER control type, and control-vs-MH AUC (length-only baseline exposes length shortcuts)}
+\label{tab:control_shortcut}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Trained with & Model & Normal F1 & Avg F1, 5 MH classes & Macro-F1 (6) & Normal recall, other control type & Macro-F1, other control type & Control-vs-MH AUC & Control-vs-MH AUC, other type \\
+\midrule
+mh6-real & Length-only LR & 3.42 & 21.96 & 18.87 & 0.15 & 18.92 & 0.505 & 0.151 \\
+mh6-real & TF-IDF + LR & 94.95 & 85.32 & 86.92 & 54.55 & 78.57 & 0.996 & 0.966 \\
+mh6-real-flat & ALBERT & 97.87 & 84.84 & 87.01 & 12.73 & 67.04 &  &  \\
+mh6-real-flat & BERT & 98.07 & 85.25 & 87.39 & 18.68 & 68.93 &  &  \\
+mh6-real-flat & DistilBERT & 97.49 & 84.40 & 86.58 & 10.75 & 65.82 &  &  \\
+mh6-real-flat & BioBERT & 97.57 & 84.06 & 86.31 & 12.58 & 66.28 &  &  \\
+mh6-real-flat & Bio\_ClinicalBERT & 97.33 & 83.77 & 86.03 & 11.67 & 65.86 &  &  \\
+mh6-real-flat & Length-only LR & 48.35 & 20.20 & 24.89 & 29.00 & 21.13 & 0.765 & 0.663 \\
+mh6-real-flat & ClinicalBERT (medicalai) & 96.93 & 83.43 & 85.68 & 10.58 & 64.99 &  &  \\
+mh6-real-flat & MentalBERT & 98.37 & 85.42 & 87.58 & 24.75 & 70.98 &  &  \\
+mh6-real-flat & MentalRoBERTa & 98.66 & 86.40 & 88.44 & 10.28 & 67.50 &  &  \\
+mh6-real-flat & PubMedBERT & 97.75 & 84.55 & 86.75 & 14.72 & 67.30 &  &  \\
+mh6-real-flat & DeBERTa-v3 & 98.64 & 86.50 & 88.52 & 14.23 & 68.81 &  &  \\
+mh6-real-flat & PsychBERT & 97.85 & 84.88 & 87.04 & 13.62 & 67.00 &  &  \\
+mh6-real-flat & RoBERTa & 98.60 & 86.47 & 88.49 & 10.88 & 67.47 &  &  \\
+mh6-real-flat & TF-IDF + LR & 94.18 & 81.66 & 83.74 & 14.05 & 65.54 & 0.996 & 0.930 \\
+mh6-real-flat-eramasked & DistilBERT & 97.61 & 84.54 & 86.72 & 9.00 & 65.38 &  &  \\
+mh6-real-flat-eramasked & RoBERTa & 98.56 & 85.86 & 87.97 & 13.63 & 67.98 &  &  \\
+mh6-synthetic & Length-only LR & 88.15 & 23.34 & 34.14 & 3.85 & 18.34 & 0.974 & 0.492 \\
+mh6-synthetic & TF-IDF + LR & 97.04 & 85.40 & 87.34 & 21.90 & 70.56 & 0.998 & 0.950 \\
+mh6-synthetic-flat & DistilBERT & 97.26 & 84.11 & 86.30 & 22.55 & 69.70 &  &  \\
+mh6-synthetic-flat & Length-only LR & 90.12 & 24.20 & 35.18 & 7.30 & 20.18 & 0.983 & 0.634 \\
+mh6-synthetic-flat & MentalRoBERTa & 99.41 & 86.22 & 88.42 & 1.77 & 64.12 &  &  \\
+mh6-synthetic-flat & RoBERTa & 99.13 & 86.29 & 88.43 & 1.75 & 64.12 &  &  \\
+mh6-synthetic-flat & TF-IDF + LR & 95.70 & 81.78 & 84.10 & 15.85 & 66.10 & 0.997 & 0.934 \\
+\bottomrule
+\end{tabular}
+\end{table}

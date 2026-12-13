@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering
+\caption{External validation: macro-F1 on an independent dataset vs. in-domain test}
+\label{tab:external}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+condition & Model & external\_f1 & sd & n & in\_domain\_f1 \\
+\midrule
+mh5 & ALBERT & 76.05 & 0.79 & 168910.0 & 88.36 \\
+mh5 & BERT & 77.67 & 1.59 & 168910.0 & 88.81 \\
+mh5 & DistilBERT & 74.37 & 1.85 & 168910.0 & 88.30 \\
+mh5 & BioBERT & 74.95 & 1.57 & 168910.0 & 88.14 \\
+mh5 & Bio\_ClinicalBERT & 74.34 & 2.82 & 168910.0 & 87.60 \\
+mh5 & ClinicalBERT (medicalai) & 74.32 & 2.84 & 168910.0 & 87.11 \\
+mh5 & MentalBERT & 78.58 & 0.94 & 168910.0 & 88.81 \\
+mh5 & MentalRoBERTa & 78.70 & 0.53 & 168910.0 & 89.40 \\
+mh5 & PubMedBERT & 75.42 & 1.19 & 168910.0 & 87.78 \\
+mh5 & DeBERTa-v3 & 76.56 & 0.71 & 168910.0 & 89.58 \\
+mh5 & PsychBERT & 75.58 & 0.89 & 168910.0 & 88.36 \\
+mh5 & RoBERTa & 78.22 & 2.17 & 168910.0 & 89.17 \\
+mh6-real & ALBERT & 75.19 & 2.15 & 168910.0 & 89.23 \\
+mh6-real & BERT & 76.28 & 1.07 & 168910.0 & 89.77 \\
+mh6-real & DistilBERT & 75.55 & 2.86 & 168910.0 & 89.26 \\
+mh6-real & BioBERT & 75.57 & 2.49 & 168910.0 & 88.88 \\
+mh6-real & Bio\_ClinicalBERT & 75.03 & 1.01 & 168910.0 & 88.61 \\
+mh6-real & ClinicalBERT (medicalai) & 74.73 & 3.17 & 168910.0 & 88.23 \\
+mh6-real & MentalBERT & 77.20 & 0.82 & 168910.0 & 90.11 \\
+mh6-real & MentalRoBERTa & 68.92 & 3.60 & 168910.0 & 90.73 \\
+mh6-real & PubMedBERT & 75.51 & 2.81 & 168910.0 & 89.06 \\
+mh6-real & DeBERTa-v3 & 75.00 & 0.50 & 168910.0 & 90.78 \\
+mh6-real & PsychBERT & 76.31 & 0.73 & 168910.0 & 89.43 \\
+mh6-real & RoBERTa & 67.63 & 4.14 & 168910.0 & 90.92 \\
+\bottomrule
+\end{tabular}
+\end{table}

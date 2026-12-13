@@ -1,0 +1,7 @@
+Model,Training,Test,Seeds,Macro-F1 (6),Normal F1,Normal precision,Normal recall
+DistilBERT,Era terms masked,as trained,3,86.72 ± 0.10,97.61 ± 0.05,97.78 ± 0.39,97.45 ± 0.28
+DistilBERT,Plain,as trained,3,86.72 ± 0.22,97.41 ± 0.18,96.95 ± 0.84,97.88 ± 0.51
+DistilBERT,Plain,era terms masked,3,86.65 ± 0.13,97.25 ± 0.23,96.64 ± 0.94,97.88 ± 0.51
+RoBERTa,Era terms masked,as trained,3,87.97 ± 0.45,98.56 ± 0.19,98.84 ± 0.10,98.28 ± 0.34
+RoBERTa,Plain,as trained,3,88.41 ± 0.28,98.46 ± 0.19,98.63 ± 0.33,98.30 ± 0.28
+RoBERTa,Plain,era terms masked,3,88.38 ± 0.26,98.46 ± 0.19,98.61 ± 0.31,98.30 ± 0.31

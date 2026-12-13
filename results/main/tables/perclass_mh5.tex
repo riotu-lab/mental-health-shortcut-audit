@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{Per-class F1 (\%), condition mh5, mean over seeds}
+\label{tab:perclass_mh5}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & ADHD & Asperger's & Depression & OCD & PTSD & macro \\
+\midrule
+DeBERTa-v3 & 93.12 & 85.01 & 85.58 & 94.95 & 89.25 & 89.58 \\
+MentalRoBERTa & 93.06 & 85.35 & 85.10 & 94.75 & 88.74 & 89.40 \\
+RoBERTa & 92.91 & 84.42 & 85.30 & 94.34 & 88.86 & 89.17 \\
+BERT & 92.31 & 84.43 & 83.94 & 94.60 & 88.78 & 88.81 \\
+MentalBERT & 92.55 & 83.97 & 84.58 & 94.15 & 88.81 & 88.81 \\
+ALBERT & 92.33 & 83.65 & 83.91 & 94.25 & 87.67 & 88.36 \\
+PsychBERT & 92.31 & 83.34 & 83.64 & 93.95 & 88.54 & 88.36 \\
+DistilBERT & 92.48 & 82.86 & 84.17 & 94.10 & 87.90 & 88.30 \\
+BioBERT & 92.30 & 82.75 & 83.74 & 93.80 & 88.09 & 88.14 \\
+PubMedBERT & 92.29 & 82.70 & 83.09 & 93.62 & 87.21 & 87.78 \\
+Bio\_ClinicalBERT & 92.43 & 81.88 & 83.07 & 93.25 & 87.35 & 87.60 \\
+ClinicalBERT (medicalai) & 91.95 & 82.00 & 82.31 & 92.85 & 86.42 & 87.11 \\
+TF-IDF + LR & 90.22 & 80.77 & 81.32 & 92.70 & 85.48 & 86.10 \\
+Length-only LR & 39.55 & 20.79 & 32.66 & 21.68 & 10.78 & 25.09 \\
+Support (test posts) & 1820 & 1090 & 1222 & 2356 & 1197 &  \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,8 @@
+source,label,train,val,test,total,pct_of_source,median_words,mean_words
+control_real,normal,16001,2000,2000,20001,100.0,133.0,183.1
+control_synthetic,normal,16000,2000,2000,20000,100.0,14.0,18.3
+mh,adhd,14562,1821,1820,18203,23.69,158.0,211.0
+mh,aspergers,8721,1090,1090,10901,14.18,121.0,178.0
+mh,depression,9776,1222,1222,12220,15.9,124.0,179.8
+mh,ocd,18847,2355,2356,23558,30.65,113.0,166.8
+mh,ptsd,9575,1197,1197,11969,15.57,147.0,215.5

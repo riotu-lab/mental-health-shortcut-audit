@@ -1,0 +1,18 @@
+# data and models are downloaded or generated locally, never committed
+data/
+runs/
+analysis/
+models_local/
+*.parquet
+*.csv.gz
+_checkpoints/
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+# logs and LaTeX by-products
+*.log
+*.aux
+*.out
+nohup.out

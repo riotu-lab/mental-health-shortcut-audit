@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Test results, condition mh6-real (mean $\pm$ SD over seeds; 95\% bootstrap CI; n = 9,685 test posts)}
+\label{tab:results_mh6-real}
+\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Seeds & Macro-F1 & 95\% CI & Macro-P & Macro-R & Accuracy & Weighted-F1 & MCC & ROC-AUC \\
+\midrule
+TF-IDF + LR & 1 & 86.92 & [86.14, 87.61] & 86.83 & 87.12 & 88.48 & 88.53 & 0.860 & 0.985 \\
+Length-only LR & 1 & 18.87 & [18.14, 19.65] & 21.32 & 23.53 & 22.59 & 18.74 & 0.083 & 0.584 \\
+\bottomrule
+\end{tabular}
+\end{table}

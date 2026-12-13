@@ -1,0 +1,9 @@
+System,Macro-F1,Δ vs reference [95% CI],p
+DeBERTa-v3: single model (mean of seeds),89.58,,
+DeBERTa-v3: seed ensemble [reference],90.49,,
+General models (5),90.59,"0.09 [-0.36, 0.53]",0.683
+Domain models (7),90.14,"-0.35 [-0.90, 0.15]",0.174
+DeBERTa-v3 + MentalRoBERTa (best general + best domain),91.05,"0.55 [0.18, 0.93]",0.003
+All transformers (12),90.46,"-0.03 [-0.52, 0.44]",0.900
+DeBERTa-v3 + TF-IDF,90.40,"-0.09 [-0.52, 0.34]",0.667
+All transformers + TF-IDF (13),90.44,"-0.05 [-0.56, 0.43]",0.811

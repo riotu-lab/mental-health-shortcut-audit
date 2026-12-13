@@ -1,0 +1,9 @@
+Statistical analysis. Each configuration was trained with 3 random seeds; we report the mean and
+standard deviation of test macro-F1 across seeds. Because all models are evaluated on the same held-out test posts,
+we quantified test-sampling uncertainty with a non-parametric bootstrap over test posts (2000 resamples): for each
+resample we recomputed macro-F1 for every seed and averaged across seeds, and report the 2.5th and 97.5th
+percentiles as a 95% confidence interval. Pairwise differences were assessed with a paired bootstrap on the same
+resamples (two-sided p-value) and with McNemar's test on seed-ensembled predictions (averaged class probabilities).
+p-values were adjusted with the Holm procedure within each family of comparisons (all models vs. the best model;
+general vs. domain-specific counterparts; upvote filtering vs. size- and class-matched random subsamples;
+masked vs. unmasked input).

@@ -1,0 +1,19 @@
+Model,All test posts,"names own condition (n=4,651, 61%)","names only another condition (n=198, 3%)","names no condition (n=2,836, 37%)"
+DeBERTa-v3,90.70,98.14,57.58,80.82
+MentalRoBERTa,90.51,98.13,55.89,80.43
+RoBERTa,90.31,98.15,57.07,79.76
+BERT,89.96,98.12,56.06,78.96
+MentalBERT,89.93,98.09,55.72,78.94
+ALBERT,89.58,97.91,53.20,78.46
+PsychBERT,89.58,97.91,57.07,78.19
+DistilBERT,89.55,98.13,55.72,77.83
+BioBERT,89.33,98.26,57.58,76.92
+PubMedBERT,89.02,98.06,55.39,76.53
+Bio_ClinicalBERT,88.87,98.10,53.37,76.20
+ClinicalBERT (medicalai),88.41,97.81,52.86,75.48
+TF-IDF + LR,87.40,96.65,51.01,74.79
+Length-only LR,28.48,27.59,22.22,30.39
+MentalRoBERTa (trained and tested masked),84.30,87.06,64.14,81.17
+RoBERTa (trained and tested masked),84.04,86.79,61.11,81.12
+BERT (trained and tested masked),83.26,85.90,64.98,80.22
+TF-IDF + LR (trained and tested masked),79.09,81.57,67.68,75.81

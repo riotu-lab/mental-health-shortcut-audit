@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Effect of masking condition names, medications and subreddit mentions}
+\label{tab:masking}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Unmasked F1 & Masked F1 & Δ & 95\% CI & p (Holm) \\
+\midrule
+BERT & 88.81 & 81.93 & 6.88 & [6.21, 7.55] & 0.004 \\
+MentalRoBERTa & 89.40 & 83.04 & 6.36 & [5.71, 6.97] & 0.004 \\
+RoBERTa & 89.17 & 82.76 & 6.41 & [5.74, 7.04] & 0.004 \\
+TF-IDF + LR & 86.10 & 77.62 & 8.48 & [7.67, 9.28] & 0.004 \\
+\bottomrule
+\end{tabular}
+\end{table}

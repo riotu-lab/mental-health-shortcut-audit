@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Test results, condition mh6-synthetic-flat (mean $\pm$ SD over seeds; 95\% bootstrap CI; n = 9,685 test posts)}
+\label{tab:results_mh6-synthetic-flat}
+\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Seeds & Macro-F1 & 95\% CI & Macro-P & Macro-R & Accuracy & Weighted-F1 & MCC & ROC-AUC \\
+\midrule
+RoBERTa & 3 & 88.43 $\pm$ 0.22 & [87.80, 89.05] & 88.39 & 88.54 & 89.95 & 89.98 & 0.877 & 0.988 \\
+MentalRoBERTa & 3 & 88.42 $\pm$ 0.26 & [87.78, 89.03] & 88.46 & 88.49 & 89.90 & 89.93 & 0.877 & 0.988 \\
+DistilBERT & 3 & 86.30 $\pm$ 0.14 & [85.60, 86.96] & 86.12 & 86.54 & 87.99 & 88.07 & 0.854 & 0.985 \\
+TF-IDF + LR & 1 & 84.10 & [83.33, 84.87] & 83.89 & 84.41 & 85.89 & 86.03 & 0.828 & 0.980 \\
+Length-only LR & 1 & 35.18 & [34.35, 36.02] & 36.96 & 38.39 & 40.97 & 38.07 & 0.300 & 0.737 \\
+\bottomrule
+\end{tabular}
+\end{table}

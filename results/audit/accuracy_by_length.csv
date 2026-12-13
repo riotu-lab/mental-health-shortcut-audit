@@ -1,0 +1,5 @@
+length quartile,n,accuracy,median_words
+Q1 (shortest),1968,86.15,49.0
+Q2,1875,89.30,102.0
+Q3,1925,90.82,169.0
+Q4 (longest),1917,92.40,331.0

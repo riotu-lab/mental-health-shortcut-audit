@@ -1,0 +1,13 @@
+Model,External MH posts labelled Normal (%),External macro-F1
+ALBERT,3.32 ± 0.04,75.19 ± 2.15
+BERT,3.00 ± 0.78,76.28 ± 1.07
+DistilBERT,3.32 ± 0.70,75.55 ± 2.86
+BioBERT,3.49 ± 0.61,75.57 ± 2.49
+Bio_ClinicalBERT,2.85 ± 0.51,75.03 ± 1.01
+ClinicalBERT (medicalai),4.06 ± 0.41,74.73 ± 3.17
+MentalBERT,2.57 ± 0.70,77.20 ± 0.82
+MentalRoBERTa,42.42 ± 2.45,68.92 ± 3.60
+PubMedBERT,3.72 ± 0.92,75.51 ± 2.81
+DeBERTa-v3,3.45 ± 0.39,75.00 ± 0.50
+PsychBERT,2.76 ± 0.67,76.31 ± 0.73
+RoBERTa,44.36 ± 8.17,67.63 ± 4.14

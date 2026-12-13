@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Per-class F1 (\%), condition mh6-real, mean over seeds}
+\label{tab:perclass_mh6-real}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & ADHD & Asperger's & Depression & OCD & PTSD & Normal & macro \\
+\midrule
+TF-IDF + LR & 89.92 & 78.73 & 80.59 & 92.58 & 84.76 & 94.95 & 86.92 \\
+Length-only LR & 34.20 & 17.86 & 27.77 & 20.02 & 9.94 & 3.42 & 18.87 \\
+Support (test posts) & 1820 & 1090 & 1222 & 2356 & 1197 & 2000 &  \\
+\bottomrule
+\end{tabular}
+\end{table}
