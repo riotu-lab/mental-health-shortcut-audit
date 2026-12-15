@@ -138,7 +138,7 @@ The study uses publicly available Reddit posts collected by others and involves 
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). Please also cite the data sources: Low et al. (2020), *Journal of Medical Internet Research* 22(10):e22635, and the `solomonk/reddit_mental_health_posts` dataset.
+Reference to be added soon.
 
 ## Licence
 
