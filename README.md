@@ -1,6 +1,6 @@
 # What do transformer classifiers of mental-health Reddit posts learn?
 
-Code and results for the paper **"What do transformer classifiers of mental-health Reddit posts learn? Self-labelling, control-class artifacts and external validity"** by Adel Ammar, Omer Nacar, and Wadii Boulila.
+Code and results for the paper **"Shortcut learning in transformer classifiers of user-generated mental-health content: an audit of self-labelling, data-source artifacts and external validity"**.
 
 The study audits transformer classifiers trained on posts from five Reddit mental-health communities (r/ADHD, r/aspergers, r/depression, r/OCD, r/ptsd). It rebuilds the benchmark with author-disjoint splits, duplicate removal, real length-matched control posts and an independent external test collection. It then fine-tunes 12 encoders with three seeds each and tests where their accuracy comes from.
 
