@@ -40,4 +40,6 @@ python src/analyze.py --results_dir runs/main --data_dir data/processed --out_di
 python src/analyze.py --results_dir runs/extra --data_dir data/processed --out_dir analysis/extra
 python src/audit_analysis.py --results_dir runs/main --robust_dir runs/extra --data_dir data/processed \
   --out_dir analysis/audit
+python src/transfer_analysis.py --results results --results_dir runs/main --out_csv analysis/audit/prevalence_gap.csv
+python scripts/check_tokenizers.py
 echo "done: see analysis/main/summary.md, analysis/extra/summary.md and analysis/audit/audit_summary.md"

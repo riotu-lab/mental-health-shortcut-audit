@@ -1,0 +1,34 @@
+% Fig. 2: study design. Build: pdflatex fig_design.tex (width 174 mm)
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta}
+\begin{document}
+\fontsize{8.6}{10.4}\selectfont
+\begin{tikzpicture}[
+  box/.style={draw=black!75, line width=0.6pt, rounded corners=2pt, fill=#1, align=center, inner sep=3.5pt},
+  box/.default=white,
+  arr/.style={-{Stealth[length=2.1mm]}, line width=0.8pt, black!75}
+]
+\node[box=blue!7, text width=3.35cm] (mh) {\textbf{Condition posts}\\ r/ADHD, r/aspergers,\\ r/depression, r/OCD,\\ r/ptsd (2019--2021),\\ stored with titles};
+\node[box=green!7, text width=3.35cm, below=0.28cm of mh] (rc) {\textbf{Real controls}\\ 10 other subreddits\\ (2018--2020), no titles};
+\node[box=orange!12, text width=3.35cm, below=0.28cm of rc] (sc) {\textbf{Synthetic controls}\\ 88\% model-generated,\\ median 14 words};
+\node[box=black!5, text width=3.35cm, below=0.28cm of sc] (ex) {\textbf{External collection}\\ r/ADHD, r/autism,\\ r/depression, r/ptsd\\ (2018--2020), no titles};
+\node[box, text width=3.45cm, right=0.85cm of rc, yshift=1.0cm] (prep) {\textbf{Cleaning and filtering}\\ bots, templates, cross-posts, exact and near-duplicates; controls without condition terms, real ones length-matched};
+\node[box, text width=3.45cm, below=0.45cm of prep] (split) {\textbf{Author-disjoint split}\\ 80/10/10, no author and no text in two splits};
+\node[box=yellow!12, text width=3.55cm, right=0.85cm of prep, yshift=0.1cm] (cond) {\textbf{Training conditions}\\ 5 classes; 6 classes with real or synthetic controls\\ masked, cue dropout,\\ format-neutral, era-masked, upvote filter against matched random subset};
+\node[box=yellow!12, text width=3.55cm, below=0.45cm of cond] (mods) {\textbf{12 encoders, 3 seeds}\\ general, biomedical,\\ clinical, mental-health;\\ TF-IDF and length probes};
+\node[box=red!6, text width=3.55cm, right=0.85cm of cond, yshift=-0.35cm] (eval) {\textbf{Evaluation sets}\\ in-domain test\\ (7,685 or 9,685 posts)\\ other control type\\ masked and neutral views\\ external (168,910 posts)};
+\node[box=red!6, text width=3.55cm, below=0.45cm of eval] (audit) {\textbf{Three-level audit}\\ presence, reliance, harm\\ paired bootstrap,\\ Holm correction};
+\draw[arr] (mh.east) -- ++(0.42,0) |- (prep.west);
+\draw[arr] (rc.east) -- ++(0.42,0) |- (prep.west);
+\draw[arr] (sc.east) -- ++(0.42,0) |- (prep.west);
+\draw[arr] (prep) -- (split);
+\draw[arr] (split.east) -- ++(0.42,0) |- (cond.west);
+\draw[arr] (cond) -- (mods);
+\draw[arr] (mods.east) -- ++(0.42,0) |- (eval.west);
+\draw[arr] (ex.east) -| ([xshift=-0.43cm]eval.west) -- (eval.west);
+\draw[arr] (eval) -- (audit);
+\end{tikzpicture}
+\end{document}

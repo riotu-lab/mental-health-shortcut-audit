@@ -26,6 +26,8 @@ When these files were produced, `runs/main` and `runs/extra` were called `result
 | Title-format shortcut (original vs format-neutral) | `main/tables/results_mh6-real.csv`, `extra/tables/results_mh6-real-flat.csv`, `main/tables/control_shortcut.csv`, `extra/tables/control_shortcut.csv`, `audit/external_normal_rate_mh6-real.csv`, `audit/external_normal_rate_mh6-real-flat.csv`, `audit/calibration_mh6-real.csv`, `audit/calibration_mh6-real-flat.csv`, `audit/format_by_source.csv` |
 | Era vocabulary and era masking | `audit/era_term_share.csv`, `audit/era_errors.csv`, `audit/era_masking.csv` |
 | External validity by class | `audit/external_per_class.csv`, `audit/external_destination.csv` |
+| Transfer gap at equal class proportions | `audit/external_destination.csv`, `audit/external_per_class.csv`, through `src/transfer_analysis.py` |
+| Agreement of in-domain and external rankings | `main/tables/external.csv`, `extra/tables/control_shortcut.csv`, `audit/external_normal_rate_mh6-real-flat.csv`, through `src/transfer_analysis.py` |
 | Calibration and selective prediction | `audit/calibration_mh5.csv` |
 | Ensembles and error overlap | `audit/ensembles.csv`, `audit/error_jaccard.csv`, `audit/complementarity.json` |
 | Upvote filtering | `main/tables/upvote.csv`, `main/figures/upvote_curve.pdf`, `audit/accuracy_by_upvote.csv` |

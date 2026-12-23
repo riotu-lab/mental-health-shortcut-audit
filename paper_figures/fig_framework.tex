@@ -1,0 +1,39 @@
+% Fig. 1: three-level audit framework. Build: pdflatex fig_framework.tex (width 174 mm)
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\begin{document}
+\fontsize{9}{11}\selectfont
+\begin{tikzpicture}[x=1cm,y=1cm,
+  box/.style={draw=black!75, line width=0.6pt, rounded corners=2pt, align=center, inner sep=4pt, text width=3.35cm},
+  level/.style={box, fill=blue!7, minimum height=3.45cm},
+  result/.style={box, minimum height=1.65cm},
+  arr/.style={-{Stealth[length=2.1mm]}, line width=0.8pt, black!75},
+  yn/.style={font=\fontsize{8}{9}\selectfont, fill=white, inner sep=1.5pt}
+]
+\node[box, fill=black!4, minimum height=3.45cm, text width=3.1cm] (corpus) at (1.7,0)
+  {\textbf{Corpus assembled\\ from sources}\\[3pt] candidate properties:\\ label words\\ length and style\\ storage format\\ period, class mix\\ data selection};
+\node[level] (l1) at (6.35,0) {\textbf{Level 1: presence}\\[3pt] Can the classifier\\ see the property?\\[5pt] content-free probe,\\ term coverage,\\ tokenizer check};
+\node[level] (l2) at (10.95,0) {\textbf{Level 2: reliance}\\[3pt] Does it use\\ the property?\\[5pt] strata, masking at test\\ time, retraining without\\ the property};
+\node[level] (l3) at (15.55,0) {\textbf{Level 3: harm}\\[3pt] Does the use cause\\ errors elsewhere?\\[5pt] other control source,\\ external Normal rate,\\ gap at equal prevalence};
+\draw[arr] (corpus) -- (l1);
+\draw[arr] (l1) -- node[yn, above=1pt, fill=none] {yes} (l2);
+\draw[arr] (l2) -- node[yn, above=1pt, fill=none] {yes} (l3);
+\node[result, dashed, text width=5.3cm] (clear) at (6.95,-3.85)
+  {\textbf{Cleared}\\ \textit{pandemic terms; line breaks\\ for ten of the twelve encoders}};
+\node[result, fill=yellow!12, text width=2.75cm] (latent) at (12.0,-3.85) {\textbf{Latent shortcut}\\ \textit{label words}};
+\node[result, fill=orange!22, line width=1.3pt, text width=2.75cm] (harm) at (15.85,-3.85)
+  {\textbf{Harmful shortcut}\\ \textit{title format;\\ synthetic controls}};
+\draw[arr] (l1.south) -- node[yn] {no} (l1.south |- clear.north);
+\draw[arr] ($(l2.south)+(-1.3,0)$) -- node[yn] {no} ($(l2.south |- clear.north)+(-1.3,0)$);
+\draw[arr] ($(l3.south)+(-0.9,0)$) -- ++(0,-0.42) -| node[yn, pos=0.25] {no} (latent.north);
+\draw[arr] ($(l3.south)+(0.3,0)$) -- node[yn] {yes} ($(harm.north)+(0,0)$);
+\node[box, fill=green!7, text width=9.6cm, minimum height=0.95cm] (rem) at (10.05,-5.95)
+  {\textbf{Remedy:} cue dropout, format-neutral view, matched controls};
+\draw[arr] (latent.south) -- (latent.south |- rem.north);
+\draw[arr] (harm.south) |- (rem.east);
+\draw[arr] (rem.west) -| node[yn, pos=0.27, above=1pt, fill=none] {retrain and audit again} (corpus.south);
+\end{tikzpicture}
+\end{document}
