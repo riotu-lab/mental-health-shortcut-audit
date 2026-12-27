@@ -241,7 +241,7 @@ def compute_all_metrics(y_true: Sequence[int], y_pred: Sequence[int], label_name
 # ----------------------------------------------------------------------------
 def condition_name(task: str, control_kind: Optional[str] = None, selection: str = "all",
                    tau: Optional[float] = None, mask: bool = False, cue_dropout: Optional[float] = None,
-                   era_mask: bool = False, flat: bool = False) -> str:
+                   era_mask: bool = False, flat: bool = False, debias: str = "none") -> str:
     """Human-readable experimental condition; analyze.py groups and pairs runs by this string."""
     name = task if task == "mh5" else f"mh6-{control_kind}"
     if flat:
@@ -256,6 +256,8 @@ def condition_name(task: str, control_kind: Optional[str] = None, selection: str
         name += f"-cuedrop{cue_dropout:.2f}"
     if era_mask:
         name += "-eramasked"
+    if debias and debias != "none":
+        name += f"-{debias}"
     return name
 
 

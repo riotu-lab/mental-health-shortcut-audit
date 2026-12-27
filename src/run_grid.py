@@ -16,6 +16,7 @@ Groups
   control_flat       6-class real controls, titles dropped + whitespace flattened (format-neutral)
   control_synthetic_flat same with synthetic controls
   era                6-class (format-neutral): does pandemic vocabulary give the Normal class away?
+  debias             alternatives to cue dropout: product of experts, group DRO, word dropout (debias_methods.py)
   extra              optional models that need a recent transformers (ModernBERT; not in the paper)
 
 Examples
@@ -51,6 +52,7 @@ UPVOTE_MODELS = ["roberta-base", "mental/mental-roberta-base", "dmis-lab/biobert
 UPVOTE_TAUS = [0.85, 0.90, 0.95]
 MASK_MODELS = ["roberta-base", "mental/mental-roberta-base", "bert-base-uncased"]
 ROBUST_MODELS = ["roberta-base", "bert-base-uncased"]
+DEBIAS_METHODS = ["poe", "groupdro", "worddrop"]
 ERA_MODELS = ["roberta-base", "distilbert-base-uncased"]
 SYNTH_MODELS = ["roberta-base", "mental/mental-roberta-base", "distilbert-base-uncased"]
 
@@ -60,8 +62,8 @@ def build_jobs(a):
     jobs = []
 
     def add(group, model, seed, task="mh5", control_kind=None, selection="all", tau=None, mask=False,
-            cue_dropout=None, era=False, views=False, flat=False):
-        cond = C.condition_name(task, control_kind, selection, tau, mask, cue_dropout, era, flat)
+            cue_dropout=None, era=False, views=False, flat=False, debias="none"):
+        cond = C.condition_name(task, control_kind, selection, tau, mask, cue_dropout, era, flat, debias)
         out = os.path.join(a.results_dir, group, cond, C.model_slug(model), f"seed{seed}")
         script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "train_eval.py")
         cmd = [sys.executable, script, "--model", model, "--data_dir", a.data_dir, "--out_dir", out,
@@ -82,7 +84,9 @@ def build_jobs(a):
             cmd += ["--eval_views"]
         if flat:
             cmd += ["--text_view", "flat"]
-        if a.external_csv and group in ("main", "control", "robust", "era", "control_flat"):
+        if debias != "none":  # selected on the same half-masked validation posts as cue dropout
+            cmd += ["--debias", debias, "--select_masked", "0.50"]
+        if a.external_csv and group in ("main", "control", "robust", "era", "control_flat", "debias"):
             cmd += ["--external_csv", a.external_csv, "--external_text_col", a.external_text_col,
                     "--external_label_col", a.external_label_col]
         cmd += shlex.split(a.extra_args)
@@ -112,6 +116,10 @@ def build_jobs(a):
                 for m in (a.models or ROBUST_MODELS):
                     for p in (None, 0.5, 1.0):
                         add(g, m, seed, cue_dropout=p, views=True)
+            elif g == "debias":
+                for m in (a.models or ROBUST_MODELS):
+                    for d in DEBIAS_METHODS:
+                        add(g, m, seed, views=True, debias=d)
             elif g == "era":      # 6-class, real controls, format-neutral text: plain vs era-masked training
                 for m in (a.models or ERA_MODELS):
                     add(g, m, seed, task="mh6", control_kind="real", views=True, flat=True)

@@ -1,7 +1,7 @@
 """Data figures of the paper (Figs. 3-7), drawn from the tables in results/.
 
 Run from this folder:  python make_figs.py [--results ../results] [--out .]
-Fig1.pdf (audit framework) and Fig2.pdf (study design) are drawn with LaTeX:
+Fig1.pdf (framework) and Fig2.pdf (study design) are drawn with LaTeX:
     pdflatex fig_framework.tex   and   pdflatex fig_design.tex
 Figure width: 174 mm; lettering 8-9 pt, sans serif (Arial, Helvetica or Liberation Sans).
 Groups differ in marker shape or hatching as well as in colour.

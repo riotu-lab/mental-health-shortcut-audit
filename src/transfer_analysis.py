@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Level 3 of the audit: is an external loss due to changed behaviour or to a changed class mix?
+"""Level 3 of the framework: is an external loss due to changed behaviour or to a changed class mix?
 
 1. Prevalence-standardised transfer gap (Table 7 of the paper). The confusion rates C[k, c] = P(predicted c | true k)
    on the external collection give recall, precision and F1 at ANY class proportions q:

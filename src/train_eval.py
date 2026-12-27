@@ -58,6 +58,13 @@ def parse_args():
                          "mental-health posts and controls")
     ap.add_argument("--mask_era_terms", action="store_true",
                     help="mask pandemic vocabulary and explicit years in all splits (era-shortcut check)")
+    ap.add_argument("--debias", choices=["none", "poe", "groupdro", "worddrop"], default="none",
+                    help="alternatives to cue dropout, see debias_methods.py")
+    ap.add_argument("--select_masked", type=float, default=None,
+                    help="mask condition terms in this fraction of VAL posts only. 0.5 gives exactly the validation "
+                         "posts that cue dropout 0.5 uses with the same seed, so all methods are selected alike")
+    ap.add_argument("--dro_step", type=float, default=0.01, help="group DRO: step size of the group weights")
+    ap.add_argument("--word_dropout", type=float, default=0.3, help="word dropout: probability of dropping a word")
     ap.add_argument("--eval_views", action="store_true",
                     help="also score the trained model on the test set with condition terms masked "
                          "(test_masked) and with era terms masked (test_eramasked)")
@@ -152,6 +159,13 @@ def build_splits(args, posts: pd.DataFrame):
             rng = np.random.default_rng(args.seed + 4242 + k)
             hit = rng.random(len(part)) < p_drop
             part.loc[hit, "text"] = part.loc[hit, "text"].map(C.mask_condition_terms)
+    p_sel = getattr(args, "select_masked", None)
+    if p_sel:
+        if p_drop or args.mask_terms:
+            raise SystemExit("--select_masked is for runs whose training posts are not masked")
+        val = val.copy()
+        hit = np.random.default_rng(args.seed + 4242 + 1).random(len(val)) < p_sel  # same draw as cue dropout
+        val.loc[hit, "text"] = val.loc[hit, "text"].map(C.mask_condition_terms)
 
     info = {
         "train_n": int(len(train)), "val_n": int(len(val)), "test_n": int(len(test)),
@@ -160,7 +174,7 @@ def build_splits(args, posts: pd.DataFrame):
         "train_class_counts": {l: int((train["y"] == i).sum()) for i, l in enumerate(labels)},
         "test_class_counts": {l: int((test["y"] == i).sum()) for i, l in enumerate(labels)},
         "train_median_words": float(train["n_words"].median()),
-        "val_test_fixed": True, "cue_dropout": p_drop, "era_masked": era, "text_view": "flat" if flat else "as_prepared",
+        "val_test_fixed": True, "cue_dropout": p_drop, "select_masked": p_sel, "era_masked": era, "text_view": "flat" if flat else "as_prepared",
     }
     if tau is not None:
         info["train_upvote_min_mh"] = float(train.loc[train["source"] == "mh", "upvote_ratio"].min())
@@ -285,19 +299,30 @@ def make_training_args(args, ckpt_dir, warmup_steps, precision):
     return TrainingArguments(**kw)
 
 
-def make_trainer(model, targs, train_ds, val_ds, tokenizer, collator, class_weights, compute_metrics, patience):
+def make_trainer(model, targs, train_ds, val_ds, tokenizer, collator, class_weights, compute_metrics, patience,
+                 debias=None):
     import torch
     from transformers import EarlyStoppingCallback, Trainer
 
     weight = torch.tensor(class_weights, dtype=torch.float32) if class_weights is not None else None
 
     class WeightedCETrainer(Trainer):
+        def _get_train_sampler(self, *a, **k):
+            if debias is not None and debias.sampler is not None:
+                return debias.sampler
+            return super()._get_train_sampler(*a, **k)
+
         def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None, **kwargs):
             labels = inputs.pop("labels")
+            extra = {k: inputs.pop(k) for k in ("bias", "group") if k in inputs}
             outputs = model(**inputs)
             logits = outputs.logits
-            w = weight.to(logits.device, logits.dtype) if weight is not None else None
-            loss = torch.nn.functional.cross_entropy(logits, labels, weight=w)
+            if debias is not None and model.training:
+                w = weight.to(logits.device) if weight is not None else None
+                loss = debias.loss(logits, labels, w, **extra)
+            else:
+                w = weight.to(logits.device, logits.dtype) if weight is not None else None
+                loss = torch.nn.functional.cross_entropy(logits, labels, weight=w)
             return (loss, outputs) if return_outputs else loss
 
     params = inspect.signature(Trainer.__init__).parameters
@@ -410,7 +435,8 @@ def run(args, res_path, t_start):
     posts = C.load_posts(args.data_dir)
     labels, train, val, test, cross, selection, tau, data_info = build_splits(args, posts)
     condition = C.condition_name(args.task, args.control_kind if args.task == "mh6" else None, selection, tau,
-                                 args.mask_terms, args.cue_dropout, args.mask_era_terms, args.text_view == "flat")
+                                 args.mask_terms, args.cue_dropout, args.mask_era_terms, args.text_view == "flat",
+                                 args.debias)
     log(f"{args.model} | {condition} | seed {args.seed} | train {len(train)} val {len(val)} test {len(test)}")
 
     cuda = torch.cuda.is_available()
@@ -437,6 +463,13 @@ def run(args, res_path, t_start):
     trunc = float(np.mean([len(x) >= args.max_length for x in test_ds.enc["input_ids"]]))
     log(f"tokenised in {time.time() - t_tok:.0f}s; {trunc:.1%} of test posts truncated at {args.max_length} tokens")
 
+    debias = None
+    if args.debias != "none":
+        import debias_methods as D
+        debias = D.Debias(args, tokenizer, train, val, test, labels, train_ds)
+        train_ds = debias.train_ds
+        log(f"debiasing: {debias.info}")
+
     set_seed(args.seed)  # classifier-head initialisation depends on the seed
     model, load_info = load_model(args.model, labels)
     n_params = int(sum(p.numel() for p in model.parameters()))
@@ -451,7 +484,7 @@ def run(args, res_path, t_start):
     targs = make_training_args(args, ckpt_dir, warmup_steps, precision)
     collator = DataCollatorWithPadding(tokenizer, pad_to_multiple_of=8 if precision != "fp32" else None)
     trainer = make_trainer(model, targs, train_ds, val_ds, tokenizer, collator, cw,
-                           eval_metrics_fn(len(labels)), args.patience)
+                           eval_metrics_fn(len(labels)), args.patience, debias)
 
     if cuda:
         torch.cuda.reset_peak_memory_stats()
@@ -534,7 +567,8 @@ def run(args, res_path, t_start):
         "run": {"model": args.model, "model_slug": C.model_slug(args.model), "seed": args.seed, "task": args.task,
                 "control_kind": args.control_kind if args.task == "mh6" else None, "selection": selection,
                 "tau": tau, "mask_terms": bool(args.mask_terms), "cue_dropout": args.cue_dropout,
-                "era_mask": bool(args.mask_era_terms), "text_view": args.text_view, "condition": condition,
+                "era_mask": bool(args.mask_era_terms), "text_view": args.text_view, "debias": args.debias,
+                "condition": condition,
                 "exp_group": args.exp_group, "labels": labels, "kind": "transformer"},
         "data": {**data_info, "data_dir": os.path.abspath(args.data_dir),
                  "posts_sha256": C.file_sha256(os.path.join(args.data_dir, "posts.parquet")),
@@ -549,6 +583,7 @@ def run(args, res_path, t_start):
             "precision": precision, "loss": "cross-entropy",
             "class_weights": {"scheme": args.class_weights, "formula": "w_c = N / (K * N_c)" if cw else None,
                               "values": dict(zip(labels, cw)) if cw else None},
+            "debias": debias.record() if debias is not None else None,
             "selection_metric": "val macro-F1", "group_by_length": args.group_by_length, "load_info": load_info,
             "train_runtime_s": train_time, "train_samples_per_s": train_out.metrics.get("train_samples_per_second"),
         },

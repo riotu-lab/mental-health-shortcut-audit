@@ -1,4 +1,4 @@
-% Fig. 1: three-level audit framework. Build: pdflatex fig_framework.tex (width 174 mm)
+% Fig. 1: the proposed three-level framework. Build: pdflatex fig_framework.tex (width 174 mm)
 \documentclass[tikz,border=1pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage[scaled=0.95]{helvet}
@@ -15,7 +15,7 @@
 ]
 \node[box, fill=black!4, minimum height=3.45cm, text width=3.1cm] (corpus) at (1.7,0)
   {\textbf{Corpus assembled\\ from sources}\\[3pt] candidate properties:\\ label words\\ length and style\\ storage format\\ period, class mix\\ data selection};
-\node[level] (l1) at (6.35,0) {\textbf{Level 1: presence}\\[3pt] Can the classifier\\ see the property?\\[5pt] content-free probe,\\ term coverage,\\ tokenizer check};
+\node[level] (l1) at (6.35,0) {\textbf{Level 1: presence}\\[3pt] Can the classifier\\ see the property?\\[5pt] content-free probe,\\ term coverage,\\ tokenizer visibility};
 \node[level] (l2) at (10.95,0) {\textbf{Level 2: reliance}\\[3pt] Does it use\\ the property?\\[5pt] strata, masking at test\\ time, retraining without\\ the property};
 \node[level] (l3) at (15.55,0) {\textbf{Level 3: harm}\\[3pt] Does the use cause\\ errors elsewhere?\\[5pt] other control source,\\ external Normal rate,\\ gap at equal prevalence};
 \draw[arr] (corpus) -- (l1);
@@ -34,6 +34,6 @@
   {\textbf{Remedy:} cue dropout, format-neutral view, matched controls};
 \draw[arr] (latent.south) -- (latent.south |- rem.north);
 \draw[arr] (harm.south) |- (rem.east);
-\draw[arr] (rem.west) -| node[yn, pos=0.27, above=1pt, fill=none] {retrain and audit again} (corpus.south);
+\draw[arr] (rem.west) -| node[yn, pos=0.27, above=1pt, fill=none] {retrain and test again} (corpus.south);
 \end{tikzpicture}
 \end{document}

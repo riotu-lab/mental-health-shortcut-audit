@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Level 1 of the audit, visibility: which encoders can see a line break?
+"""Level 1 of the framework, tokenizer visibility check: which encoders can see a line break?
 
 A formatting property can only become a shortcut if it changes the token sequence. For every encoder of the study this
 script encodes short constructed texts (no Reddit text) with a line break or a blank line between two sentences and the
