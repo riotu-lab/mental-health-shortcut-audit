@@ -20,7 +20,7 @@ Macro-F1 in %, mean ± SD over seeds. Masked test: label words masked at test ti
 
 ## Paired comparisons
 
-Positive differences favour cue dropout. 95% paired-bootstrap intervals; Holm correction within each test view.
+Positive differences favour cue dropout. Macro-F1 points on unmodified and masked posts, accuracy points on the posts that name no condition. 95% paired-bootstrap intervals; Holm correction within each test view.
 
 | Test | Model | Cue dropout minus | Δ [95% CI] | p (Holm) |
 |---|---|---|---|---|
@@ -44,6 +44,16 @@ Positive differences favour cue dropout. 95% paired-bootstrap intervals; Holm co
 | Masked test | RoBERTa | Product of experts | +4.85 [4.21, 5.44] | 0.010 |
 | Masked test | RoBERTa | Group DRO | +5.38 [4.72, 6.03] | 0.010 |
 | Masked test | RoBERTa | Word dropout | +3.09 [2.46, 3.68] | 0.010 |
+| No condition named (accuracy) | BERT | Plain | +1.00 [0.32, 1.72] | 0.064 |
+| No condition named (accuracy) | BERT | Fully masked | -0.54 [-1.21, 0.12] | 0.352 |
+| No condition named (accuracy) | BERT | Product of experts | +1.63 [0.93, 2.34] | 0.010 |
+| No condition named (accuracy) | BERT | Group DRO | +1.36 [0.59, 2.10] | 0.010 |
+| No condition named (accuracy) | BERT | Word dropout | -0.91 [-1.63, -0.15] | 0.098 |
+| No condition named (accuracy) | RoBERTa | Plain | +0.58 [-0.07, 1.27] | 0.352 |
+| No condition named (accuracy) | RoBERTa | Fully masked | -0.08 [-0.68, 0.54] | 0.759 |
+| No condition named (accuracy) | RoBERTa | Product of experts | +0.53 [-0.19, 1.25] | 0.352 |
+| No condition named (accuracy) | RoBERTa | Group DRO | +0.95 [0.18, 1.75] | 0.102 |
+| No condition named (accuracy) | RoBERTa | Word dropout | -0.87 [-1.66, -0.09] | 0.140 |
 
 
 ## Checks

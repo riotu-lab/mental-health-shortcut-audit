@@ -1,0 +1,37 @@
+group,condition,Training,model,seed,macro_f1_unmodified,macro_f1_masked,macro_f1_external,accuracy_no_condition_named,train_time_min,epochs_run,best_epoch,val_gap,transformers,torch
+robust,mh5,Plain,bert-base-uncased,42,0.886191,0.770628,0.766768,0.791255,22.693113,5.0,3.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5,Plain,bert-base-uncased,1337,0.885573,0.771907,0.786702,0.782087,15.618754,5.0,3.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5,Plain,bert-base-uncased,2025,0.885038,0.766858,0.780927,0.781735,18.016579,5.0,4.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5-cuedrop0.50,Cue dropout,bert-base-uncased,42,0.886146,0.800212,0.735917,0.791608,13.450719,4.0,2.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5-cuedrop0.50,Cue dropout,bert-base-uncased,1337,0.888838,0.808914,0.771668,0.795487,16.053406,5.0,3.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5-cuedrop0.50,Cue dropout,bert-base-uncased,2025,0.889541,0.81055,0.768878,0.797955,13.936753,5.0,3.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5-cuedrop1.00,Fully masked,bert-base-uncased,42,0.867465,0.816981,0.69028,0.793724,17.490782,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5-cuedrop1.00,Fully masked,bert-base-uncased,1337,0.880429,0.822925,0.735406,0.805712,15.305482,5.0,3.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5-cuedrop1.00,Fully masked,bert-base-uncased,2025,0.875656,0.814243,0.692277,0.801834,12.050068,5.0,3.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-groupdro,Group DRO,bert-base-uncased,42,0.881659,0.7694,0.744789,0.790197,17.15817,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-groupdro,Group DRO,bert-base-uncased,1337,0.871215,0.762131,0.737966,0.777856,19.073869,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-groupdro,Group DRO,bert-base-uncased,2025,0.872629,0.762944,0.747369,0.776093,20.253279,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-poe,Product of experts,bert-base-uncased,42,0.875845,0.760766,0.728137,0.78103,16.732756,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-poe,Product of experts,bert-base-uncased,1337,0.869149,0.761464,0.745478,0.78244,16.76158,5.0,3.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-poe,Product of experts,bert-base-uncased,2025,0.868842,0.754475,0.754537,0.772567,17.122716,5.0,4.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-worddrop,Word dropout,bert-base-uncased,42,0.894,0.792322,0.785069,0.800776,16.055466,5.0,4.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-worddrop,Word dropout,bert-base-uncased,1337,0.893786,0.78789,0.764164,0.80536,17.917049,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-worddrop,Word dropout,bert-base-uncased,2025,0.894353,0.796237,0.752435,0.806065,19.174352,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5,Plain,roberta-base,42,0.895621,0.766323,0.760664,0.808181,16.471825,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5,Plain,roberta-base,1337,0.890855,0.776968,0.782631,0.801128,23.202723,5.0,3.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5,Plain,roberta-base,2025,0.893347,0.767614,0.768885,0.806065,24.03983,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5-cuedrop0.50,Cue dropout,roberta-base,42,0.900067,0.824776,0.76098,0.813822,24.624695,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5-cuedrop0.50,Cue dropout,roberta-base,1337,0.896155,0.822669,0.763991,0.804654,22.086881,5.0,4.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5-cuedrop0.50,Cue dropout,roberta-base,2025,0.897492,0.824921,0.772835,0.814175,22.944866,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5-cuedrop1.00,Fully masked,roberta-base,42,0.879151,0.828979,0.728803,0.81347,17.893667,5.0,4.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5-cuedrop1.00,Fully masked,roberta-base,1337,0.876936,0.825726,0.734998,0.811354,17.222182,5.0,3.0,0.0,4.51.3,2.11.0+cu130
+robust,mh5-cuedrop1.00,Fully masked,roberta-base,2025,0.873448,0.827535,0.719697,0.810296,18.331834,5.0,5.0,0.000162,4.51.3,2.11.0+cu130
+debias,mh5-groupdro,Group DRO,roberta-base,42,0.88128,0.774531,0.754214,0.805712,20.327448,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-groupdro,Group DRO,roberta-base,1337,0.872655,0.761731,0.73,0.792666,17.734957,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-groupdro,Group DRO,roberta-base,2025,0.877429,0.774663,0.749842,0.805712,17.749791,5.0,4.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-poe,Product of experts,roberta-base,42,0.888137,0.773287,0.748748,0.807475,20.556164,5.0,5.0,0.00013,4.51.3,2.11.0+cu130
+debias,mh5-poe,Product of experts,roberta-base,1337,0.884364,0.783003,0.738623,0.803597,16.789047,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-poe,Product of experts,roberta-base,2025,0.887393,0.770624,0.744608,0.805712,16.516675,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-worddrop,Word dropout,roberta-base,42,0.903329,0.796502,0.768843,0.820522,15.607992,5.0,5.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-worddrop,Word dropout,roberta-base,1337,0.900467,0.789278,0.777882,0.815938,16.522321,5.0,4.0,0.0,4.51.3,2.11.0+cu130
+debias,mh5-worddrop,Word dropout,roberta-base,2025,0.903511,0.793992,0.769602,0.822285,16.297441,5.0,4.0,0.0,4.51.3,2.11.0+cu130

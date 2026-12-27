@@ -1,0 +1,19 @@
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+Model & Training & Needs & Unmodified test & Masked test & External & Accuracy \\
+\midrule
+BERT & Plain & -- & 88.56 $\pm$ 0.06 & 76.98 $\pm$ 0.26 & 77.81 $\pm$ 1.03 & 78.50 $\pm$ 0.54 \\
+ & Cue dropout & list of label words & 88.82 $\pm$ 0.18 & 80.66 $\pm$ 0.56 & 75.88 $\pm$ 1.99 & 79.50 $\pm$ 0.32 \\
+ & Fully masked & list of label words & 87.45 $\pm$ 0.66 & 81.80 $\pm$ 0.44 & 70.60 $\pm$ 2.55 & 80.04 $\pm$ 0.61 \\
+ & Product of experts & bias-only model & 87.13 $\pm$ 0.40 & 75.89 $\pm$ 0.38 & 74.27 $\pm$ 1.34 & 77.87 $\pm$ 0.53 \\
+ & Group DRO & group label per post & 87.52 $\pm$ 0.57 & 76.48 $\pm$ 0.40 & 74.34 $\pm$ 0.49 & 78.14 $\pm$ 0.77 \\
+ & Word dropout & -- & 89.40 $\pm$ 0.03 & 79.21 $\pm$ 0.42 & 76.72 $\pm$ 1.65 & 80.41 $\pm$ 0.29 \\
+\addlinespace
+RoBERTa & Plain & -- & 89.33 $\pm$ 0.24 & 77.03 $\pm$ 0.58 & 77.07 $\pm$ 1.11 & 80.51 $\pm$ 0.36 \\
+ & Cue dropout & list of label words & 89.79 $\pm$ 0.20 & 82.41 $\pm$ 0.13 & 76.59 $\pm$ 0.62 & 81.09 $\pm$ 0.54 \\
+ & Fully masked & list of label words & 87.65 $\pm$ 0.29 & 82.74 $\pm$ 0.16 & 72.78 $\pm$ 0.77 & 81.17 $\pm$ 0.16 \\
+ & Product of experts & bias-only model & 88.66 $\pm$ 0.20 & 77.56 $\pm$ 0.65 & 74.40 $\pm$ 0.51 & 80.56 $\pm$ 0.19 \\
+ & Group DRO & group label per post & 87.71 $\pm$ 0.43 & 77.03 $\pm$ 0.74 & 74.47 $\pm$ 1.29 & 80.14 $\pm$ 0.75 \\
+ & Word dropout & -- & 90.24 $\pm$ 0.17 & 79.33 $\pm$ 0.37 & 77.21 $\pm$ 0.50 & 81.96 $\pm$ 0.33 \\
+\bottomrule
+\end{tabular}
